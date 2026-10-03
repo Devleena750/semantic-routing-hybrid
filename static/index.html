@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic Cost Optimizer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css?v=30">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">
+                <i></i>
+                <i></i>
+                <i></i>
+            </div>
+
+            <div>
+                <b>semantic<span>flow</span></b>
+                <small>COST OPTIMIZER</small>
+            </div>
+        </div>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <nav>
+            <a class="active" href="#optimizer">
+                <span>⌁</span>
+                Query Optimizer
+            </a>
+
+            <a href="#decision">
+                <span>◈</span>
+                Decision
+            </a>
+
+            <a href="#analytics">
+                <span>▥</span>
+                Analytics
+            </a>
+
+            <a href="#registry">
+                <span>◇</span>
+                Services
+            </a>
+
+            <a href="#history">
+                <span>↻</span>
+                History
+            </a>
+        </nav>
+
+        <div class="side-status">
+
+            <div>
+                <span class="dot" id="sideDot"></span>
+                <b id="sideStatus">Checking</b>
+            </div>
+
+            <small>Semantic routing engine</small>
+
+            <div class="status-line">
+                <i id="sideLine"></i>
+            </div>
+
+        </div>
+
+        <div class="side-footer">
+            <span>SF</span>
+            SemanticFlow
+            <em>v1.0</em>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main>
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="crumb">
+                SEMANTICFLOW
+                <span>/</span>
+                WORKSPACE
+            </div>
+
+            <div class="top-actions">
+
+                <div class="api-pill">
+                    <span class="dot" id="apiDot"></span>
+                    <span id="apiStatus">Connecting</span>
+                </div>
+
+                <button id="themeToggle" class="icon-btn">
+                    ☼
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <div class="content">
+
+            <!-- HERO -->
+            <section class="hero">
+
+                <div class="hero-copy">
+
+                    <div class="eyebrow">
+                        INTELLIGENT ROUTING INFRASTRUCTURE
+                    </div>
+
+                    <h1>
+                        Make every query
+                        <br>
+                        <span>cost-aware.</span>
+                    </h1>
+
+                    <p>
+                        Understand intent, compare capable services and
+                        automatically choose a route using semantic confidence,
+                        cost and latency.
+                    </p>
+
+                    <div class="hero-points">
+                        <span>✓ Semantic matching</span>
+                        <span>✓ Cost optimization</span>
+                        <span>✓ Live analytics</span>
+                    </div>
+
+                </div>
+
+
+                <div class="hero-art">
+
+                    <div class="ring r1"></div>
+                    <div class="ring r2"></div>
+                    <div class="ring r3"></div>
+
+                    <div class="core">
+                        SF
+                    </div>
+
+                    <b class="node n1">AI</b>
+                    <b class="node n2">Σ</b>
+                    <b class="node n3">↗</b>
+
+                    <div class="active-label">
+                        <span class="dot"></span>
+                        ENGINE ACTIVE
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUERY OPTIMIZER -->
+            <section id="optimizer" class="section">
+
+                <div class="section-head">
+
+                    <div>
+
+                        <span>01</span>
+
+                        <div>
+                            <h2>Query optimizer</h2>
+
+                            <p>
+                                Enter a request and decide whether cost or speed matters more.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <label class="model">
+                        ● all-MiniLM-L6-v2
+                    </label>
+
+                </div>
+
+
+                <div class="optimizer-grid">
+
+                    <!-- QUERY -->
+                    <div class="card query-card">
+
+                        <div class="card-head">
+                            <b>YOUR REQUEST</b>
+                            <small id="charCount">0 / 500</small>
+                        </div>
+
+                        <textarea
+                                id="queryInput"
+                                maxlength="500"
+                                placeholder="What would you like the system to do?&#10;&#10;Example: Find affordable hotels near KIIT University"
+                        ></textarea>
+
+
+                        <div class="examples">
+
+                            <span>TRY AN EXAMPLE</span>
+
+                            <div id="exampleList">
+
+                                <button class="example-query">
+                                    Find hotels near KIIT University
+                                </button>
+
+                                <button class="example-query">
+                                    Convert 100 dollars to Indian rupees
+                                </button>
+
+                                <button class="example-query">
+                                    Explain recursion in programming
+                                </button>
+
+                                <button class="example-query">
+                                    Calculate 125 multiplied by 48
+                                </button>
+
+                                <button class="example-query">
+                                    Compare Java and Python
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                                id="errorMessage"
+                                class="error hidden"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- STRATEGY -->
+                    <div class="card strategy-card">
+
+                        <div class="card-head">
+                            <b>ROUTING STRATEGY</b>
+                            <small>WEIGHTS SUM TO 100%</small>
+                        </div>
+
+                        <h3>What matters most?</h3>
+
+                        <p>
+                            Balance the objective used by the optimizer.
+                        </p>
+
+
+                        <!-- COST -->
+                        <div class="weight">
+
+                            <div>
+
+                <span class="weight-icon">
+                  $
+                </span>
+
+                                <div>
+                                    <b>Cost efficiency</b>
+                                    <small>Prefer cheaper services</small>
+                                </div>
+
+                                <strong id="costWeightValue">
+                                    70%
+                                </strong>
+
+                            </div>
+
+                            <input
+                                    id="costWeight"
+                                    type="range"
+                                    min="0"
+                                    max="100"
+                                    value="70"
+                            >
+
+                        </div>
+
+
+                        <!-- LATENCY -->
+                        <div class="weight">
+
+                            <div>
+
+                <span class="weight-icon speed">
+                  ↯
+                </span>
+
+                                <div>
+                                    <b>Response speed</b>
+                                    <small>Prefer lower latency</small>
+                                </div>
+
+                                <strong id="latencyWeightValue">
+                                    30%
+                                </strong>
+
+                            </div>
+
+                            <input
+                                    id="latencyWeight"
+                                    type="range"
+                                    min="0"
+                                    max="100"
+                                    value="30"
+                            >
+
+                        </div>
+
+
+                        <div class="balance">
+
+                            <div>
+                <span>
+                  Cost
+                  <b id="costBalance">70%</b>
+                </span>
+
+                                <span>
+                  Speed
+                  <b id="speedBalance">30%</b>
+                </span>
+                            </div>
+
+                            <div class="balance-bar">
+                                <i id="balanceFill"></i>
+                            </div>
+
+                        </div>
+
+
+                        <button
+                                id="optimizeButton"
+                                class="run-btn"
+                        >
+                            Run optimization
+                            <span>↗</span>
+                        </button>
+
+
+                        <small class="local-note">
+                            ◈ Calculated by your local FastAPI backend
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DECISION -->
+            <section id="decision" class="section">
+
+                <div class="section-head">
+
+                    <div>
+
+                        <span>02</span>
+
+                        <div>
+                            <h2>Decision overview</h2>
+
+                            <p>
+                                Results from the latest semantic routing decision.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <label
+                            id="resultNote"
+                            class="waiting"
+                    >
+                        Waiting for query
+                    </label>
+
+                </div>
+
+
+                <!-- METRICS -->
+                <div class="metrics">
+
+                    <div class="metric">
+                        <small>CONFIDENCE</small>
+
+                        <strong id="confidenceValue">
+                            —
+                        </strong>
+
+                        <span>
+              Semantic classification
+            </span>
+                    </div>
+
+
+                    <div class="metric">
+                        <small>SIMILARITY</small>
+
+                        <strong id="similarityValue">
+                            —
+                        </strong>
+
+                        <span>
+              Closest reference
+            </span>
+                    </div>
+
+
+                    <div class="metric">
+                        <small>INTENT</small>
+
+                        <strong id="intentValue">
+                            —
+                        </strong>
+
+                        <span>
+              Detected category
+            </span>
+                    </div>
+
+
+                    <div class="metric">
+                        <small>COMPLEXITY</small>
+
+                        <strong id="complexityValue">
+                            —
+                        </strong>
+
+                        <span>
+              Estimated workload
+            </span>
+                    </div>
+
+
+                    <div class="metric green">
+
+                        <small>COST SAVED</small>
+
+                        <strong id="costSavedValue">
+                            —
+                        </strong>
+
+                        <span id="optimizationValue">
+              No result yet
+            </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ROUTING -->
+                <div class="decision-grid">
+
+                    <div class="card route-card">
+
+                        <div class="card-head">
+
+                            <b>ROUTING DECISION</b>
+
+                            <span
+                                    id="decisionStatus"
+                                    class="status-text"
+                            >
+                Awaiting query
+              </span>
+
+                        </div>
+
+
+                        <div class="destination">
+
+                            <div class="destination-icon">
+                                ↗
+                            </div>
+
+                            <div>
+
+                                <small>
+                                    SELECTED SERVICE
+                                </small>
+
+                                <h3 id="selectedService">
+                                    Run an optimization
+                                </h3>
+
+                                <p id="routingReason">
+                                    The optimizer will explain why
+                                    the service was selected.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="progress-head">
+
+              <span>
+                Score improvement
+              </span>
+
+                            <b id="optimizationProgress">
+                                —
+                            </b>
+
+                        </div>
+
+                        <div class="progress">
+                            <i id="optimizationProgressBar"></i>
+                        </div>
+
+                    </div>
+
+
+                    <!-- BREAKDOWN -->
+                    <div class="card breakdown-card">
+
+                        <div class="card-head">
+                            <b>DECISION BREAKDOWN</b>
+                            <span>LOWER SCORE WINS</span>
+                        </div>
+
+                        <div
+                                id="breakdownContainer"
+                                class="breakdown"
+                        >
+
+                            <div>
+                                <span>Cost weight</span>
+                                <b>—</b>
+                            </div>
+
+                            <div>
+                                <span>Latency weight</span>
+                                <b>—</b>
+                            </div>
+
+                            <div>
+                                <span>Selected score</span>
+                                <b>—</b>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MATCHES -->
+            <section class="section matches-section">
+
+                <div class="section-head simple">
+
+                    <div>
+
+                        <span>03</span>
+
+                        <div>
+                            <h2>Semantic matches</h2>
+
+                            <p>
+                                Reference queries closest to your request.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                        id="matchesContainer"
+                        class="matches"
+                >
+
+                    <div class="empty">
+                        Run an optimization to see semantic matches.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SERVICE SCORES -->
+            <section class="section">
+
+                <div class="section-head simple">
+
+                    <div>
+
+                        <span>04</span>
+
+                        <div>
+                            <h2>Service score analysis</h2>
+
+                            <p>
+                                How capable services compare under the selected weights.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="analysis-grid">
+
+                    <div class="card chart-card">
+
+                        <div class="card-head">
+                            <b>WEIGHTED SERVICE SCORES</b>
+                            <span>Lower is better</span>
+                        </div>
+
+                        <div class="chart-wrap">
+                            <canvas id="serviceScoreChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                    <div
+                            id="serviceScoresContainer"
+                            class="score-list"
+                    >
+
+                        <div class="empty">
+                            Service scores will appear after optimization.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ANALYTICS -->
+            <section id="analytics" class="section">
+
+                <div class="section-head">
+
+                    <div>
+
+                        <span>05</span>
+
+                        <div>
+                            <h2>System analytics</h2>
+
+                            <p>
+                                Live performance and routing activity from stored history.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-strip">
+
+                    <div>
+                        <small>QUERIES</small>
+                        <b id="totalQueries">0</b>
+                    </div>
+
+                    <div>
+                        <small>TOTAL COST SAVED</small>
+                        <b id="totalCostSaved">0.00</b>
+                    </div>
+
+                    <div>
+                        <small>AVG. OPTIMIZATION</small>
+                        <b id="averageOptimization">0%</b>
+                    </div>
+
+                    <div>
+                        <small>AVG. LATENCY SAVED</small>
+                        <b id="averageLatencySaved">0 ms</b>
+                    </div>
+
+                </div>
+
+
+                <div class="analytics-grid">
+
+                    <div class="card chart-card">
+
+                        <div class="card-head">
+                            <b>SERVICE USAGE</b>
+                        </div>
+
+                        <div class="chart-wrap">
+                            <canvas id="serviceUsageChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                    <div class="card chart-card">
+
+                        <div class="card-head">
+                            <b>CONFIDENCE</b>
+                        </div>
+
+                        <div class="chart-wrap">
+                            <canvas id="confidenceChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                    <div class="card chart-card wide">
+
+                        <div class="card-head">
+                            <b>OPTIMIZATION TREND</b>
+                        </div>
+
+                        <div class="chart-wrap">
+                            <canvas id="optimizationTrendChart"></canvas>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SERVICE REGISTRY -->
+            <section id="registry" class="section">
+
+                <div class="section-head">
+
+                    <div>
+
+                        <span>06</span>
+
+                        <div>
+                            <h2>Service registry</h2>
+
+                            <p>
+                                Available services and their operating characteristics.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <label
+                            id="registryCount"
+                            class="count-label"
+                    >
+                        0 services
+                    </label>
+
+                </div>
+
+
+                <div class="registry-tools">
+
+                    <input
+                            id="serviceSearch"
+                            placeholder="Search services..."
+                    >
+
+                    <select id="intentFilter">
+                        <option value="all">
+                            All intents
+                        </option>
+                    </select>
+
+                    <select id="complexityFilter">
+
+                        <option value="all">
+                            All complexity
+                        </option>
+
+                        <option value="low">
+                            Low
+                        </option>
+
+                        <option value="medium">
+                            Medium
+                        </option>
+
+                        <option value="high">
+                            High
+                        </option>
+
+                    </select>
+
+
+                    <select id="serviceSort">
+
+                        <option value="name">
+                            Name
+                        </option>
+
+                        <option value="cost-low">
+                            Cost: low → high
+                        </option>
+
+                        <option value="cost-high">
+                            Cost: high → low
+                        </option>
+
+                        <option value="latency-low">
+                            Latency: low → high
+                        </option>
+
+                        <option value="latency-high">
+                            Latency: high → low
+                        </option>
+
+                    </select>
+
+
+                    <button id="resetRegistry">
+                        Reset
+                    </button>
+
+                </div>
+
+
+                <div
+                        id="serviceRegistry"
+                        class="registry"
+                >
+
+                    <div class="empty">
+                        Loading services...
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- HISTORY -->
+            <section id="history" class="section last">
+
+                <div class="section-head">
+
+                    <div>
+
+                        <span>07</span>
+
+                        <div>
+                            <h2>Query history</h2>
+
+                            <p>
+                                Recent optimization decisions stored by the backend.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card table-card">
+
+                    <div class="table-scroll">
+
+                        <table>
+
+                            <thead>
+
+                            <tr>
+                                <th>QUERY</th>
+                                <th>INTENT</th>
+                                <th>SERVICE</th>
+                                <th>CONFIDENCE</th>
+                                <th>COST SAVED</th>
+                                <th>OPTIMIZATION</th>
+                            </tr>
+
+                            </thead>
+
+                            <tbody id="historyTable">
+
+                            <tr>
+                                <td
+                                        colspan="6"
+                                        class="empty-table"
+                                >
+                                    No history yet.
+                                </td>
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <footer>
+                SemanticFlow · Semantic Cost Optimizer
+                <span>Local intelligent routing dashboard</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="/static/script.js?v=30"></script>
+
+</body>
+</html>

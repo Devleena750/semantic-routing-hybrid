@@ -1,0 +1,61 @@
+id,query,intent,complexity,preferred_service,cost
+1,"Find the cheapest flight from Delhi to Mumbai","travel_search","medium","search",3
+2,"Show me hotels in Bangalore","hotel_search","medium","search",3
+3,"What is the capital of France","general_question","low","database",1
+4,"Explain quantum computing in simple words","explanation","medium","llm",5
+5,"Calculate 25 percent of 800","calculation","low","calculator",1
+6,"Find restaurants near me","local_search","medium","search",3
+7,"Summarize this document","summarization","high","llm",7
+8,"Convert 100 dollars to rupees","currency_conversion","low","api",2
+9,"Find the weather in Delhi","weather","low","api",2
+10,"Compare two laptops","comparison","high","llm",7
+11,"Find cheap flights to Mumbai","travel_search","medium","search",3
+12,"Book a hotel in Delhi","hotel_search","medium","search",3
+13,"What is 10 multiplied by 20","calculation","low","calculator",1
+14,"Tell me today's weather","weather","low","api",2
+15,"Explain machine learning","explanation","medium","llm",5
+16,"Search for restaurants in Bhubaneswar","local_search","medium","search",3
+17,"Summarize this research paper","summarization","high","llm",7
+18,"Convert USD to INR","currency_conversion","low","api",2
+19,"What is the population of India","general_question","low","database",1
+20,"Compare Python and Java","comparison","high","llm",7
+21,"Find affordable flights from Mumbai to Delhi","travel_search","medium","search",3
+22,"Search for flights to Bangalore","travel_search","medium","search",3
+23,"I need a cheap flight from Kolkata to Delhi","travel_search","medium","search",3
+24,"Find the best flight for my trip","travel_search","medium","search",3
+25,"Find hotels near the airport","hotel_search","medium","search",3
+26,"Show me cheap hotels in Mumbai","hotel_search","medium","search",3
+27,"Find accommodation in Delhi","hotel_search","medium","search",3
+28,"Which hotels are available in Goa","hotel_search","medium","search",3
+29,"Who is the president of India","general_question","low","database",1
+30,"What is the largest planet","general_question","low","database",1
+31,"When did India gain independence","general_question","low","database",1
+32,"What is the highest mountain in the world","general_question","low","database",1
+33,"Explain artificial intelligence","explanation","medium","llm",5
+34,"Explain neural networks","explanation","medium","llm",5
+35,"How does deep learning work","explanation","medium","llm",5
+36,"Explain blockchain technology","explanation","medium","llm",5
+37,"Calculate 50 percent of 500","calculation","low","calculator",1
+38,"What is 125 multiplied by 8","calculation","low","calculator",1
+39,"Calculate the square of 25","calculation","low","calculator",1
+40,"Solve 500 divided by 25","calculation","low","calculator",1
+41,"Find pizza restaurants nearby","local_search","medium","search",3
+42,"Find cafes near me","local_search","medium","search",3
+43,"Search for restaurants in Delhi","local_search","medium","search",3
+44,"Find food places near Bhubaneswar","local_search","medium","search",3
+45,"Summarize this article","summarization","high","llm",7
+46,"Give me a short summary of this document","summarization","high","llm",7
+47,"Summarize the following report","summarization","high","llm",7
+48,"Create a summary of this research paper","summarization","high","llm",7
+49,"Convert 50 USD into INR","currency_conversion","low","api",2
+50,"How much is 100 euros in rupees","currency_conversion","low","api",2
+51,"Convert Indian rupees to dollars","currency_conversion","low","api",2
+52,"What is the current USD to INR conversion","currency_conversion","low","api",2
+53,"What is the weather like in Mumbai","weather","low","api",2
+54,"Will it rain today in Delhi","weather","low","api",2
+55,"Give me today's temperature in Bangalore","weather","low","api",2
+56,"What is the current weather in Bhubaneswar","weather","low","api",2
+57,"Compare Python with C++","comparison","high","llm",7
+58,"Compare two programming languages","comparison","high","llm",7
+59,"What are the differences between Java and Python","comparison","high","llm",7
+60,"Compare two smartphones","comparison","high","llm",7
